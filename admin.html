@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+    <title>Administrador</title>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+           <a href="admin.html" class="admin"> <h3>Administración</h3></a>
+            <div class="vinculos">
+                <a href="admin_usuarios.html" class="usuarios">Usuarios</a>
+                <a href="admin_gestionproductos.html" class="productos">Productos</a>
+                <a href="admin_ventas.html" class=" ventas">Ventas </a>
+            </div>
+        </nav>
+    </header>
+    <div class="contenido"> 
+      <div class="infott">
+         <h1>Bienvenido a la administración</h1>
+         <p>Aqui podras administrar y visualizar las diferentes opciones</p>
+     </div>
+
+     <!-- ===== ESTADÍSTICAS ===== -->
+     <section class="estadisticas">
+        <h2>Estadísticas</h2>
+        <p class="introduccion">Resumen general de la aplicación</p>
+
+        <div class="tarjetas">
+            <article class="tarjeta">
+                <span class="tarjeta-titulo">Visualizaciones</span>
+                <strong id="statVisitas">—</strong>
+                <small id="statVisitasTotal">Este mes</small>
+            </article>
+            <article class="tarjeta">
+                <span class="tarjeta-titulo">Ventas del mes</span>
+                <strong id="statVentas">—</strong>
+                <small id="statMonto">&nbsp;</small>
+            </article>
+            <article class="tarjeta">
+                <span class="tarjeta-titulo">Usuarios</span>
+                <strong id="statUsuarios">—</strong>
+                <small>Clientes registrados</small>
+            </article>
+            <article class="tarjeta">
+                <span class="tarjeta-titulo">Administradores</span>
+                <strong id="statAdmins">—</strong>
+                <small>Cuentas de administración</small>
+            </article>
+            <article class="tarjeta alerta">
+                <span class="tarjeta-titulo">Pendientes</span>
+                <strong id="statPendientes">—</strong>
+                <small>Ventas por atender</small>
+            </article>
+        </div>
+     </section>
+
+     <section class="necesidades">
+        <h2>Lo que necesitas saber</h2>
+        <p class="introduccion">Es necesario conocer el uso de cada apartado para poder usarlo de forma correcta</p>
+
+        <div class="apartados">
+            <article class="apartado">
+                <h3>Usuarios</h3>
+                <p>
+                    En usuarios podrás visualizar y administrar
+                    los tipos de usuarios
+                </p>
+            </article>
+            <article class="apartado">
+                <h3>Productos</h3>
+                <p>
+                    En productos podrás Insertar, Consultar,
+                    Eliminar y Actualizar los mismos.
+                </p>
+            </article>
+            <article class="apartado">
+                <h3>Venta</h3>
+                <p>
+                    En ventas puedes llevar el seguimiento y
+                    administraación de las ventas.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <div>
+        <form action="logout.php" method="POST">
+            <button type="submit" class="botoncerrar">Cerrar Sesión</button>
+        </form>
+    </div>
+
+    </div>
+
+    <script>
+        const poner = (id, texto) => { document.getElementById(id).textContent = texto; };
+        const numero = n => Number(n).toLocaleString("es-MX");
+
+        fetch("estadisticas.php")
+            .then(r => r.json())
+            .then(d => {
+                poner("statUsuarios", numero(d.usuarios));
+                poner("statAdmins", numero(d.administradores));
+                poner("statPendientes", numero(d.pendientes));
+                poner("statVentas", numero(d.ventas_mes));
+                poner("statMonto", "$" + Number(d.monto_mes).toLocaleString("es-MX",
+                    { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " en ventas");
+
+                if (d.visitas_mes === null) {
+                    poner("statVisitasTotal", "Falta crear la tabla visitas");
+                } else {
+                    poner("statVisitas", numero(d.visitas_mes));
+                    poner("statVisitasTotal", "Este mes · " + numero(d.visitas_total) + " en total");
+                }
+            })
+            .catch(() => poner("statVisitasTotal", "No se pudieron cargar"));
+    </script>
+</body>
+</html>

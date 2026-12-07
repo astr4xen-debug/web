@@ -1,0 +1,400 @@
+.menu{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: solid;
+    width: 90%;
+    justify-self: center;
+    h3{
+        padding-left: 20px;
+        position: relative;
+        top: 15px;
+    }
+    img{
+        display: flex;
+        width: 20%;
+        margin-top: -5px;
+        justify-self: center;
+    }
+}
+.menu a{
+    font-family: Calibri;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+}
+.vinculos{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 35px;
+    .cuenta{
+        grid-column: 3;
+        font-family: Calibri;
+        font-weight: bold;
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+    }
+}
+
+.textousuario{
+    padding-top: 20px;
+    font-family: calibri;
+    font-weight: bold;
+    font-size: 35px;
+    display: flex;
+    padding-left: 90px;
+}
+
+.seccion{
+    justify-content: center;
+}
+
+.logo{
+    display: flex;
+    position: absolute;
+    left: 170px;
+    bottom: 350px;
+
+    img{
+        height: 180px;
+    }
+}
+
+
+.entrada1{
+    position: absolute;
+    padding-left: 670px;
+    padding-top: 120px;
+    margin-bottom: 25px;
+}
+.entrada1 input, .entrada2 input{
+    background-color: rgb(203, 233, 207);
+    width: 405px;
+    height: 45px;
+    font-size: 17px;
+    border-radius: 10px 10px 10px 10px;
+}
+.entrada1 input::placeholder,
+.entrada2 input::placeholder {
+    font-family: Calibri;
+    font-size: 18px;
+    color: gray;
+}
+
+.entrada2{
+    position: absolute;
+    padding-left: 670px;
+    top: 350px;
+}
+.recuperacion{
+    display: flex;
+    width: 600px;
+}
+
+.textorecuperacion{
+    display: flex;
+    position: absolute;
+    width: 200px;
+    margin: 0 0 15px 0;
+    font-family: Calibri;
+    font-size: 24px;
+    color: black;
+    left: 800px;
+    bottom: 500px;
+}
+
+.soportetexto{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 45px;
+    padding-right: 45px;
+    padding-top: 100px;
+}
+.soportetexto label{
+    font-family: calibri;
+    font-weight: bold;
+    font-size: 25px;
+    color: black;
+    padding: 0px 50px;
+}
+
+.textocontacto a{
+    font-family: calibri;
+    font-weight: bolder;
+    font-size: 20px;
+    text-decoration: none;
+    color: rgb(39, 65, 179);
+    padding: 0px 70px;
+}
+
+.boton{
+    position: absolute;
+    top: 433px;
+    left: 660px;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.4s;
+    font-family: Calibri;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    font-weight: bold;
+    height: 35px;
+    width: 170px;
+    border-radius: 20px;
+    display: flex;
+    margin-left: 20px;
+    background-color: black;
+}
+.boton:hover{
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+.botonregistrar{
+    position: absolute;
+    top: 433px;
+    left: 900px;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.4s;
+    font-family: Calibri;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    font-weight: bold;
+    height: 35px;
+    width: 170px;
+    border-radius: 20px;
+    background-color: black;
+    display: flex;
+    margin-left: 20px;
+}
+.botonregistrar:hover{
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+
+.volver{
+    position: absolute;
+    top: 450px;
+    left: 170px;
+}
+.volver a{
+    font-family: Calibri;
+    font-weight: bolder;
+    font-size: 20px;
+    text-decoration: none;
+    color: black;
+}
+.volver a:hover{
+    text-decoration: underline;
+}
+
+.errorUsuario{
+    color: red;
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+}
+
+.pie{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 40px 0;
+    border-top: solid 1px #ccc;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+    margin-top: 385px;
+
+    div:nth-child(2){
+        display: flex;
+        justify-content: center;
+    }
+    h3{
+        margin: 0;
+        font-size: 40px;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 0;
+    }
+    h2{
+        margin-left: 20px;
+        font-family: Arial;
+    }
+    h5{
+        margin-left: 0;
+        font-family: Arial;
+        color: rgb(41, 40, 40);
+        margin: 5px 0;
+    }
+    li{
+        margin-left: 10px;
+        font-family: Arial;
+        color: rgb(41, 40, 40);
+    }
+}
+
+.iconos{
+    margin-top: 10px;
+    display: flex;
+    margin-left: 20px;
+    align-items: center;
+    .iconoInsta{
+        height: 40px;
+    }
+    .iconoX{
+        margin-left: 20px;
+        height: 40px;
+    }
+}
+.iconos img:hover{
+    transform: scale(1.2);
+}
+
+.nombre{
+    padding-top: 0;
+    margin-left: 20px;
+}
+
+.Sa{
+    margin-top: 10px;
+    position: relative;
+    right: auto;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+@media (max-width: 1100px) {
+    .logo, .entrada1, .entrada2, .recuperacion, .textorecuperacion,
+    .boton, .botonregistrar, .volver {
+        position: static;
+    }
+
+    .seccion form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        width: 90%;
+        max-width: 480px;
+        margin: 30px auto 0;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .recuperacion {
+        order: 2;
+        width: 100%;
+    }
+
+    .entrada1 {
+        order: 3;
+    }
+
+    .entrada2 {
+        order: 4;
+    }
+
+    .boton {
+        order: 5;
+    }
+
+    .botonregistrar {
+        order: 6;
+    }
+
+    .volver {
+        order: 7;
+    }
+
+    .logo img {
+        height: 120px;
+    }
+
+    .recuperacion {
+        justify-content: center;
+    }
+
+    .textorecuperacion {
+        width: auto;
+        text-align: center;
+        margin: 0;
+    }
+
+    .entrada1, .entrada2 {
+        padding: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .entrada1 input, .entrada2 input {
+        width: 100%;
+    }
+
+    .boton, .botonregistrar {
+        margin-left: 0;
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .textousuario {
+        padding-left: 5%;
+        font-size: 28px;
+    }
+
+    .pie {
+        margin-top: 60px;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .pie h2, .nombre, .iconos, .Sa {
+        margin-left: 0;
+    }
+
+    .iconos {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .iconos .iconoX {
+        margin-left: 10px;
+    }
+
+    .nombre ul {
+        list-style: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        width: 100%;
+    }
+
+    .menu h3 {
+        padding-left: 0;
+        top: 0;
+        margin: 12px 0 0;
+    }
+
+    .vinculos {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .menu .vinculos img {
+        width: 34px;
+        margin: 0;
+    }
+}

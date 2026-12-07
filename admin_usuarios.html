@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin_usuarios.css">
+    <title>AstraXen | Usuarios</title>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+            <a href="admin.html" class="admin"><h3>Administración</h3></a>
+            <div class="vinculos">
+                <a href="admin_usuarios.html" class="usuarios">Usuarios</a>
+                <a href="admin_gestionproductos.html" class="productos">Productos</a>
+                <a href="admin_ventas.html" class="ventas">Ventas</a>
+            </div>
+        </nav>
+    </header>
+
+    <aside class="navegacion">
+        <div class="botones">
+            <div><button class="boton-pestana activo" data-seccion="seccion-consultar">Consultar</button></div>
+            <div><button class="boton-pestana" data-seccion="seccion-actualizar">Actualizar</button></div>
+            <div><button class="boton-pestana" data-seccion="seccion-eliminar">Eliminar</button></div>
+        </div>
+    </aside>
+
+    <main>
+        <section id="seccion-consultar" class="contenido-pestana activo">
+            <div class="titulo"><h1>Consultar usuarios</h1><p>Busca, filtra por tipo y ordena a los usuarios registrados.</p></div>
+            <div class="barra-filtros">
+                <div class="campo"><label for="filtroBuscar">Buscar</label>
+                    <input type="text" id="filtroBuscar" placeholder="Usuario, nombre, correo o ID"></div>
+                <div class="campo"><label for="filtroTipo">Tipo</label>
+                    <select id="filtroTipo"><option value="">Todos</option><option value="0">Clientes</option><option value="1">Administradores</option></select></div>
+                <div class="campo"><label for="filtroOrden">Ordenar por</label>
+                    <select id="filtroOrden"><option value="id_desc">ID: mayor a menor</option><option value="id_asc">ID: menor a mayor</option><option value="nombre_asc">Nombre: A a Z</option></select></div>
+                <button type="button" id="btnBuscar">Buscar</button>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Estado</th><th>Tipo</th><th>Acciones</th></tr></thead>
+                    <tbody id="cuerpoUsuarios"></tbody>
+                </table>
+            </div>
+            <p id="mensajeConsultar" class="mensaje"></p>
+        </section>
+
+        <section id="seccion-actualizar" class="contenido-pestana">
+            <div class="titulo"><h1>Actualizar tipo de usuario</h1><p>Introduce el ID del usuario y elige su nuevo tipo.</p></div>
+            <div class="barra-id">
+                <div class="campo"><label for="idActualizar">ID del usuario</label>
+                    <input type="number" id="idActualizar" placeholder="Introduce el ID:" min="1"></div>
+                <button type="button" id="btnBuscarActualizar">Buscar usuario</button>
+            </div>
+            <form id="formActualizar" class="ficha" hidden>
+                <input type="hidden" name="id">
+                <div class="campo"><label>Usuario</label><input type="text" id="aUsuario" readonly></div>
+                <div class="campo"><label>Nombre</label><input type="text" id="aNombre" readonly></div>
+                <div class="campo"><label>Correo</label><input type="text" id="aCorreo" readonly></div>
+                <div class="campo"><label for="aTipo">Tipo de usuario</label>
+                    <select id="aTipo" name="tipo"><option value="0">Cliente</option><option value="1">Administrador</option></select></div>
+                <div class="acciones"><button type="submit">Guardar cambios</button></div>
+            </form>
+            <p id="mensajeActualizar" class="mensaje"></p>
+        </section>
+
+        <section id="seccion-eliminar" class="contenido-pestana">
+            <div class="titulo"><h1>Eliminar usuario</h1><p>Introduce el ID del usuario que deseas eliminar.</p></div>
+            <div class="barra-id">
+                <div class="campo"><label for="idEliminar">ID del usuario</label>
+                    <input type="number" id="idEliminar" placeholder="Introduce el ID:" min="1"></div>
+                <button type="button" id="btnBuscarEliminar">Buscar usuario</button>
+            </div>
+            <div id="fichaEliminar" class="ficha" hidden>
+                <div class="campo"><label>Usuario</label><input type="text" id="eUsuario" readonly></div>
+                <div class="campo"><label>Nombre</label><input type="text" id="eNombre" readonly></div>
+                <div class="campo"><label>Correo</label><input type="text" id="eCorreo" readonly></div>
+                <div class="campo"><label>Tipo</label><input type="text" id="eTipo" readonly></div>
+                <div class="acciones"><button type="button" id="btnEliminar" class="btn-peligro">Eliminar usuario</button></div>
+            </div>
+            <p id="mensajeEliminar" class="mensaje"></p>
+        </section>
+    </main>
+
+    <script src="admin_usuarios.js"></script>
+</body>
+</html>

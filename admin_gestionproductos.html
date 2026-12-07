@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin_gestionproductos.css">
+    <title>AstraXen | Administración</title>
+</head>
+<body>
+
+    <header class="encabezado">
+        <nav class="menu">
+            <a href="admin.html" class="admin">
+                <h3>Administración</h3>
+            </a>
+
+            <div class="vinculos">
+                <a href="admin_usuarios.html" class="usuarios">Usuarios</a>
+                <a href="admin_gestionproductos.html" class="productos">Productos</a>
+                <a href="admin_ventas.html" class="ventas">Ventas</a>
+            </div>
+        </nav>
+    </header>
+
+    <aside class="navegacion">
+        <div class="botones">
+
+            <div class="btnInsertar">
+                <button class="boton-pestana activo" onclick="cambiarPestana(event, 'seccion-insertar')">
+                    Insertar
+                </button>
+            </div>
+
+            <div class="btnEliminar">
+                <button class="boton-pestana" onclick="cambiarPestana(event, 'seccion-eliminar')">
+                    Eliminar
+                </button>
+            </div>
+
+            <div class="btnActualizar">
+                <button class="boton-pestana" onclick="cambiarPestana(event, 'seccion-actualizar')">
+                    Actualizar
+                </button>
+            </div>
+
+            <div class="btnConsultar">
+                <button class="boton-pestana" onclick="cambiarPestana(event, 'seccion-consultar')">
+                    Consultar
+                </button>
+            </div>
+
+        </div>
+    </aside>
+
+    <main class="contenedor-principal">
+        <section id="seccion-insertar" class="contenido-pestana activo">
+
+            <div class="insertarTitulo">
+                <h1>Insertar producto</h1>
+                <p>Completa los datos del producto, su stock y la configuración de personalización.</p>
+            </div>
+
+            <form class="formulario-producto" id="formularioProducto" action="registrar_producto.php" method="POST" enctype="multipart/form-data">
+
+              
+                <div class="datos-producto">
+
+                    <div class="entrada-producto">
+                        <label for="nombreProducto">Nombre</label>
+                        <input type="text" id="nombreProducto" name="nombre" placeholder="Nombre del producto:" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="precioProducto">Precio Base</label>
+                        <input type="number" id="precioProducto" name="precio" placeholder="Precio:" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="stockProducto">Stock Inicial</label>
+                        <input type="number" id="stockProducto" name="stock" placeholder="Cantidad en inventario:" min="0" step="1" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="identificadorProducto">Identificador</label>
+                        <input type="text" id="identificadorProducto" name="identificador" placeholder="Identificador:" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="categoriaProducto">Categoría</label>
+                        <select id="categoriaProducto" name="categoria" required>
+                            <option value="" disabled selected>Selecciona una categoría</option>
+                            <option value="playeras">Playeras</option>
+                            <option value="sueteres">Suéteres</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- BLOQUE DE IMAGEN -->
+                <div class="imagen-producto">
+
+                    <label for="imagenProducto" class="titulo-imagen">
+                        Imagen Principal
+                    </label>
+
+                    <label for="imagenProducto" class="zona-imagen">
+                        <img id="vistaPrevia" src="" alt="Vista previa del producto">
+                        <span id="textoImagen">Seleccionar imagen</span>
+                    </label>
+
+                    <input type="file" id="imagenProducto" name="imagen" accept="image/*" required>
+
+                </div>
+
+              
+                <div style="grid-column: 1 / -1; border-top: 2px solid #dce7ef; margin: 20px 0; padding-top: 15px;">
+                    <h2 style="font-family: Calibri; font-size: 22px; color: #18344a; margin-bottom: 5px;">Configuración de Personalización</h2>
+                    <p style="font-family: Arial; font-size: 13px; color: #718394;">Define las opciones permitidas para este producto o selecciona "No aplica" si el producto no las utiliza.</p>
+                </div>
+
+  
+                <div class="datos-producto">
+                    <div class="entrada-producto">
+                        <label for="configTallas">Tallas permitidas</label>
+                        <select id="configTallas" name="config_tallas" required>
+                            <option value="exch,ch,med,gd,exgd">Todas las tallas (XS a XL)</option>
+                            <option value="ch,med,gd">Chica, Mediana y Grande</option>
+                            <option value="exch,ch">Solo Extra Chica y Chica</option>
+                            <option value="">No aplica (Sin tallas)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="configTipos">Tipos permitidos</label>
+                        <select id="configTipos" name="config_tipos" required>
+                            <option value="masc,fem">Masculino y Femenino</option>
+                            <option value="masc">Solo Masculino</option>
+                            <option value="fem">Solo Femenino</option>
+                            <option value="beisbol,truker,camp,snapback">Gorras (Beisbol, Trucker, etc.)</option>
+                            <option value="">No aplica (Sin tipos)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="configMateriales">Materiales permitidos</label>
+                        <select id="configMateriales" name="config_materiales" required>
+                            <option value="algodon,poliester,seda,elastano,alg-pol">Estándar (Algodón, Poliéster, Seda, etc.)</option>
+                            <option value="algodon,alg-pol">Solo Algodón y Mezcla</option>
+                            <option value="poliester,naylon">Sintéticos (Poliéster y Nailon)</option>
+                            <option value="">No aplica (Sin materiales configurables)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="datos-producto">
+                    <div class="entrada-producto">
+                        <label for="configPosiciones">Posiciones permitidas</label>
+                        <select id="configPosiciones" name="config_posiciones" required>
+                            <option value="x_y,-xy,xy,x-y,-x-y,6,7,8">Todas las posiciones (Frontal y Espalda)</option>
+                            <option value="x_y,6">Solo Centro Frontal y Centro Posterior</option>
+                            <option value="x_y">Solo Centro Frontal</option>
+                            <option value="">No aplica (Sin posiciones de grabado/estampado)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="configColores">Colores permitidos</label>
+                        <select id="configColores" name="config_colores" required>
+                            <option value="negro,blanco,gris,azul-claro,azul-marino,beige,verde-claro,rojo">Gama completa (8 colores)</option>
+                            <option value="negro,blanco">Monocromáticos (Negro y Blanco)</option>
+                            <option value="negro,blanco,gris,azul-marino">Básicos oscuros y claros</option>
+                            <option value="">No aplica (Color único / Estándar)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-producto">
+                    <button type="submit" class="btn-registrar-producto">
+                        Registrar producto y configuración
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section id="seccion-eliminar" class="contenido-pestana">
+
+            <div class="insertarTitulo">
+                <h1>Eliminar producto</h1>
+                <p>Introduce el ID del producto que deseas eliminar (se eliminará de la galería y su configuración).</p>
+            </div>
+            
+            <div class="buscar-producto">
+                <div class="entrada-producto">
+                    <label for="idEliminar">ID del producto</label>
+                    <input type="number" id="idEliminar" placeholder="Introduce el ID:" min="1">
+                </div>
+                <button type="button" id="btnBuscarProducto">Buscar producto</button>
+            </div>
+
+            <div id="datosEliminar" class="datos-eliminar" hidden>
+
+                <div class="datos-producto">
+                    <div class="entrada-producto">
+                        <label>Nombre</label>
+                        <input type="text" id="nombreEliminar" readonly>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label>Precio</label>
+                        <input type="text" id="precioEliminar" readonly>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label>Identificador</label>
+                        <input type="text" id="identificadorEliminar" readonly>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label>Categoría</label>
+                        <input type="text" id="categoriaEliminar" readonly>
+                    </div>
+                </div>
+
+                <div class="imagen-producto">
+                    <label class="titulo-imagen">Imagen del producto</label>
+                    <div class="zona-imagen">
+                        <img id="imagenEliminar" src="" alt="Imagen del producto">
+                    </div>
+                </div>
+
+                <div class="acciones-producto">
+                    <button type="button" id="btnEliminarProducto" class="btn-eliminar-producto">
+                        Eliminar producto
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="mensajeEliminar" class="mensaje-eliminar"></p>
+
+        </section>
+
+        <section id="seccion-actualizar" class="contenido-pestana">
+
+            <div class="insertarTitulo">
+                <h1>Actualizar producto</h1>
+                <p>Introduce el ID del producto, modifica los datos que necesites y guarda los cambios.</p>
+            </div>
+
+            <div class="buscar-producto">
+                <div class="entrada-producto">
+                    <label for="idActualizar">ID del producto</label>
+                    <input type="number" id="idActualizar" placeholder="Introduce el ID:" min="1">
+                </div>
+                <button type="button" id="btnBuscarActualizar">Buscar producto</button>
+            </div>
+
+            <form class="formulario-producto" id="formularioActualizar" enctype="multipart/form-data" hidden>
+
+                <input type="hidden" name="id" id="idActualizarHidden">
+
+                <div class="datos-producto">
+
+                    <div class="entrada-producto">
+                        <label for="nombreActualizar">Nombre</label>
+                        <input type="text" id="nombreActualizar" name="nombre" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="precioActualizar">Precio Base</label>
+                        <input type="number" id="precioActualizar" name="precio" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="stockActualizar">Stock</label>
+                        <input type="number" id="stockActualizar" name="stock" min="0" step="1" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="identificadorActualizar">Identificador</label>
+                        <input type="text" id="identificadorActualizar" name="identificador" required>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="categoriaActualizar">Categoría</label>
+                        <select id="categoriaActualizar" name="categoria" required>
+                            <option value="playeras">Playeras</option>
+                            <option value="sueteres">Suéteres</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="imagen-producto">
+
+                    <label for="imagenActualizar" class="titulo-imagen">
+                        Imagen Principal (clic para cambiarla)
+                    </label>
+
+                    <label for="imagenActualizar" class="zona-imagen">
+                        <img id="vistaPreviaActualizar" src="" alt="Imagen del producto">
+                    </label>
+
+                    <input type="file" id="imagenActualizar" name="imagen" accept="image/*">
+
+                </div>
+
+                <div class="separador-config">
+                    <h2>Configuración de Personalización</h2>
+                    <p>Modifica las opciones permitidas para este producto.</p>
+                </div>
+
+                <div class="datos-producto">
+                    <div class="entrada-producto">
+                        <label for="tallasActualizar">Tallas permitidas</label>
+                        <select id="tallasActualizar" name="config_tallas">
+                            <option value="exch,ch,med,gd,exgd">Todas las tallas (XS a XL)</option>
+                            <option value="ch,med,gd">Chica, Mediana y Grande</option>
+                            <option value="exch,ch">Solo Extra Chica y Chica</option>
+                            <option value="">No aplica (Sin tallas)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="tiposActualizar">Tipos permitidos</label>
+                        <select id="tiposActualizar" name="config_tipos">
+                            <option value="masc,fem">Masculino y Femenino</option>
+                            <option value="masc">Solo Masculino</option>
+                            <option value="fem">Solo Femenino</option>
+                            <option value="beisbol,truker,camp,snapback">Gorras (Beisbol, Trucker, etc.)</option>
+                            <option value="">No aplica (Sin tipos)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="materialesActualizar">Materiales permitidos</label>
+                        <select id="materialesActualizar" name="config_materiales">
+                            <option value="algodon,poliester,seda,elastano,alg-pol">Estándar (Algodón, Poliéster, Seda, etc.)</option>
+                            <option value="algodon,alg-pol">Solo Algodón y Mezcla</option>
+                            <option value="poliester,naylon">Sintéticos (Poliéster y Nailon)</option>
+                            <option value="">No aplica (Sin materiales configurables)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="datos-producto">
+                    <div class="entrada-producto">
+                        <label for="posicionesActualizar">Posiciones permitidas</label>
+                        <select id="posicionesActualizar" name="config_posiciones">
+                            <option value="x_y,-xy,xy,x-y,-x-y,6,7,8">Todas las posiciones (Frontal y Espalda)</option>
+                            <option value="x_y,6">Solo Centro Frontal y Centro Posterior</option>
+                            <option value="x_y">Solo Centro Frontal</option>
+                            <option value="">No aplica (Sin posiciones de grabado/estampado)</option>
+                        </select>
+                    </div>
+
+                    <div class="entrada-producto">
+                        <label for="coloresActualizar">Colores permitidos</label>
+                        <select id="coloresActualizar" name="config_colores">
+                            <option value="negro,blanco,gris,azul-claro,azul-marino,beige,verde-claro,rojo">Gama completa (8 colores)</option>
+                            <option value="negro,blanco">Monocromáticos (Negro y Blanco)</option>
+                            <option value="negro,blanco,gris,azul-marino">Básicos oscuros y claros</option>
+                            <option value="">No aplica (Color único / Estándar)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-producto">
+                    <button type="submit" class="btn-registrar-producto">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="mensajeActualizar" class="mensaje-eliminar"></p>
+
+        </section>
+
+
+        <section id="seccion-consultar" class="contenido-pestana">
+
+            <div class="insertarTitulo">
+                <h1>Consultar productos</h1>
+                <p>Visualiza los productos, ordénalos y filtra por categoría. Los de poco stock se resaltan.</p>
+            </div>
+
+            <div class="barra-filtros">
+
+                <div class="entrada-producto">
+                    <label for="filtroProductos">Buscar</label>
+                    <input type="text" id="filtroProductos" placeholder="Nombre, identificador o ID">
+                </div>
+
+                <div class="entrada-producto">
+                    <label for="filtroCategoria">Categoría</label>
+                    <select id="filtroCategoria">
+                        <option value="">Todas</option>
+                        <option value="playeras">Playeras</option>
+                        <option value="sueteres">Suéteres</option>
+                        <option value="pantalones">Pantalones</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                </div>
+
+                <div class="entrada-producto">
+                    <label for="filtroOrden">Ordenar por</label>
+                    <select id="filtroOrden">
+                        <option value="id_desc">ID: Mayor a menor</option>
+                        <option value="id_asc">ID: Menor a mayor</option>
+                        <option value="precio_desc">Precio: Mayor a menor</option>
+                        <option value="precio_asc">Precio: Menor a mayor</option>
+                        <option value="stock_asc">Stock: Menos a más</option>
+                        <option value="stock_desc">Stock: Más a menos</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btnFiltrarProductos">Buscar</button>
+
+            </div>
+
+            <div class="leyenda-stock">
+                <span><i class="punto punto-agotado"></i> Agotado (0)</span>
+                <span><i class="punto punto-poco"></i> Stock bajo (menos de 10)</span>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Identificador</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoProductos"></tbody>
+                </table>
+            </div>
+
+            <p id="mensajeConsultar" class="mensaje-eliminar"></p>
+
+        </section>
+    </main>
+    <script src="admin_gestionproductos.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstraXen | Panel de Usuario</title>
+    <link rel="stylesheet" href="usuario.css">
+    <script src="descuentos.js"></script>
+   
+</head>
+<body>
+    <header class="barra-navegacion-usuario">
+        <nav class="navegacion-izquierda">
+            <button class="boton-pestana activo" onclick="cambiarPestana(event, 'seccion-cuenta')">Mi Cuenta</button>
+            <button class="boton-pestana" onclick="cambiarPestana(event, 'seccion-compras')">Mis Compras</button>
+        </nav>
+
+        <div class="logo-marca-footer">
+            <a href="galeria.html" style="text-decoration: none; color: inherit;">
+                <h3>AstraXen</h3>
+            </a>
+        </div>
+
+        <div class="navegacion-derecha">
+            <button class="boton-pestana" onclick="cambiarPestana(event, 'seccion-carrito')">
+                Carrito (<span id="contador-carrito-nav">0</span>)
+            </button>
+            <form action="logout.php" method="POST" style="display:inline;">
+                <button type="submit" class="boton-cerrar-sesion">Cerrar Sesión</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <section id="seccion-cuenta" class="contenido-pestana activo">
+            <div class="seccion-informacion">
+                <h2>Información de la Cuenta</h2>
+                
+               
+                <div class="grid-panel-cuenta">
+                    
+                    
+                    <div class="tarjeta-cuenta">
+                        <p><strong>Usuario:</strong> <span id="cuenta-nombre"><?php echo htmlspecialchars($nombreUsuario); ?></span></p>
+                        <p><strong>Correo:</strong> <span id="cuenta-correo"><?php echo htmlspecialchars($emailUsuario); ?></span></p>
+                        <p><strong>Estatus:</strong> <span class="texto-activo">Activo</span></p>
+
+                        <hr class="linea-separadora">
+                                                            
+                        <h3>Actualizar Seguridad</h3>
+
+                        <?php if (!empty($_SESSION['mensajeSeguridad'])): ?>
+
+                            <div class="mensaje-seguridad <?= ($_SESSION['tipo_mensaje'] ?? '') === 'exito'? 'mensaje-exito': 'mensaje-error'?>">
+                        <?= htmlspecialchars($_SESSION['mensajeSeguridad']) ?>
+                            </div>
+
+                        <?php unset($_SESSION['mensajeSeguridad']); unset($_SESSION['tipo_mensaje']);  ?>
+                        <?php endif; ?>
+
+                        <form action="actualizar_contraseña.php" method="POST" class="formulario-minimalista">
+
+                         <div class="grupo-input">
+                         <label>Contraseña actual</label>
+                             <input type="password" name="pass_actual" required>
+                        </div>
+
+                            <div class="grupo-input">
+                                <label>Nueva contraseña</label>
+                                <input type="password" name="pass_nueva" minlength="8" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                 <label>Confirmar nueva contraseña</label>
+                                 <input type="password" name="pass_confirmar" minlength="8" required>
+                            </div>
+
+                            <button type="submit" class="boton-oscuro">
+                                Guardar Cambios
+                            </button>
+
+                            </form>
+
+                            <hr class="linea-separadora">
+
+                            
+
+                    </div>
+
+                    
+                    <div class="seccion-tallas-cuenta">
+
+                        <h3>Mis Tallas Guardadas</h3>
+
+                        <p style="font-size: 13px; color: #777; margin-bottom: 20px;">
+                            Consulta las tallas que tienes registradas.
+                        </p>
+
+                    <div id="contenedor-tarjetas-tallas">
+                    </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-compras" class="contenido-pestana">
+            <div class="seccion-informacion">
+                <h2>Historial de Compras y Tickets</h2>
+                
+                <div id="lista-historial-compras">
+                    <p class="texto-vacio">Cargando historial...</p>
+                </div>
+            </div>
+
+            <dialog id="modal-ticket" class="modal-pago" style="max-width: 650px; padding: 20px; border-radius: 8px; border: 1px solid #ccc;">
+                <div class="contenido-modal">
+                    <button type="button" class="boton-cerrar-modal" onclick="cerrarModalTicket()" style="float: right; cursor: pointer; font-size: 18px; background: none; border: none;">&times;</button>
+                    
+                    <div id="contenido-ticket-dinamico" style="margin-top: 10px;">
+                        
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button onclick="window.print()" class="boton-oscuro" style="padding: 10px 20px; cursor: pointer;">📥 Descargar / Imprimir Ticket en PDF</button>
+                    </div>
+                </div>
+            </dialog>
+            
+        </section>
+
+        <section id="seccion-carrito" class="contenido-pestana">
+            <div class="rejilla-carrito">
+            
+                <div class="columna-productos">
+                    <h2>Mi carrito</h2>
+                    <div class="linea-division"></div>
+
+                    <div id="lista-productos-carrito">
+                    </div>
+
+                    <div class="linea-division"></div>
+                </div>
+
+                <div class="columna-resumen">
+                    <h2>Resumen del pedido</h2>
+                    <div class="linea-division"></div>
+
+                    <div class="fila-resumen">
+                        <span>Subtotal</span>
+                        <span id="valor-subtotal">$0.00 MXN</span>
+                    </div>
+
+                    <div class="bloque-envio">
+                        <label for="selectorEnvio">Calcular envío (DHL desde Tlaxcala):</label>
+                        <select id="selectorEnvio" onchange="calcularTotales(); validarFormularioPago();">
+                            <option value="0">Selecciona estado destino...</option>
+                            <option value="150">Tlaxcala / Puebla / CDMX / Edo. Méx ($150.00)</option>
+                            <option value="180">Hidalgo / Querétaro / Veracruz ($180.00)</option>
+                            <option value="220">Resto del Centro y Bajío ($220.00)</option>
+                            <option value="280">Norte y Sur de México ($280.00)</option>
+                        </select>
+                    </div>
+
+                    <div class="linea-division"></div>
+
+                    <div class="fila-resumen fila-total">
+                        <span>Total</span>
+                        <span id="valor-total">$0.00 MXN</span>
+                    </div>
+
+                    <button class="boton-finalizar-compra" id="botonComprar" disabled style="opacity: 0.5; cursor: not-allowed;" onclick="abrirModalPago()">
+                        Finalizar compra
+                    </button>
+                    
+                    <dialog id="modal-confirmacion" class="dialogo-astraxen">
+                        <div class="dialogo-encabezado">
+                            <span class="dialogo-icono" id="confirmacion-icono">!</span>
+                            <h3 id="confirmacion-titulo">Confirmar acción</h3>
+                        </div>
+                        <p id="confirmacion-mensaje">¿Seguro que quieres continuar?</p>
+                        <div class="dialogo-acciones">
+                            <button type="button" id="confirmacion-cancelar" class="boton-dialogo boton-dialogo-secundario">Cancelar</button>
+                            <button type="button" id="confirmacion-aceptar" class="boton-dialogo boton-dialogo-primario">Aceptar</button>
+                        </div>
+                    </dialog>
+                    
+                    <dialog id="pagar" class="modal-pago">
+                        <div class="contenido-modal">
+                            <button type="button" class="boton-cerrar-modal" onclick="cerrarModalPago()">&times;</button>
+                            <h2>Continua con tu pago</h2>
+                            <p class="subtitulo-modal">Ingresa tus datos de tarjeta y dirección de envío:</p>
+
+                            <form id="formulario-pago" action="procesar_venta.php" method="POST" onsubmit="prepararEnvioFormulario(event)">
+                                
+                                <input type="hidden" name="carrito_json" id="input-carrito-json">
+                                <input type="hidden" name="costo_envio" id="input-costo-envio">
+                                <input type="hidden" name="monto_total" id="input-monto-total">
+
+                                <fieldset class="grupo-formulario">
+                                    <legend><strong>Tarjeta (Ficticia)</strong></legend>
+                                    <div class="grupo-input">
+                                        <label for="num_tarjeta">Tarjeta</label>
+                                        <input type="text" id="num_tarjeta" name="num_tarjeta" placeholder="1234 1234 1234 1234" maxlength="19" required oninput="validarFormularioPago()">
+                                    </div>
+
+                                    <div class="fila-dos-columnas">
+                                        <div class="grupo-input">
+                                            <label for="fecha_caducidad">Fecha de caducidad</label>
+                                            <input type="text" id="fecha_caducidad" name="fecha_caducidad" placeholder="MM / YY" maxlength="5" required oninput="validarFormularioPago()">
+                                        </div>
+                                        <div class="grupo-input">
+                                            <label for="cvc">Código de seguridad</label>
+                                            <input type="text" id="cvc" name="cvc" placeholder="CVC" maxlength="4" required oninput="validarFormularioPago()">
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="grupo-formulario">
+                                    <legend><strong>Dirección de envío</strong></legend>
+                                    
+                                    <div class="fila-dos-columnas">
+                                        <div class="grupo-input">
+                                            <label for="calle">Calle y número</label>
+                                            <input type="text" name="calle" id="calle" required oninput="validarFormularioPago()">
+                                        </div>
+                                        <div class="grupo-input">
+                                            <label for="cp">Código Postal</label>
+                                            <input type="text" name="cp" id="cp" required oninput="validarFormularioPago()">
+                                        </div>
+                                    </div>
+
+                                    <div class="fila-dos-columnas">
+                                        <div class="grupo-input">
+                                            <label for="telefono">Teléfono de contacto</label>
+                                            <input type="tel" name="telefono" id="telefono" required oninput="validarFormularioPago()">
+                                        </div>
+                                        <div class="grupo-input">
+                                            <label for="estado">Estado (ej. Estado de México)</label>
+                                            <input type="text" name="estado" id="estado" required oninput="validarFormularioPago()">
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <button type="submit" id="btn-pagar-ahora" class="boton-oscuro ancho-total" disabled style="opacity: 0.5; cursor: not-allowed;">
+                                    Pagar Ahora
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
+
+                    <div class="etiqueta-pago-seguro">
+                        Pago seguro
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <script src="usuario.js"></script>
+</body>
+</html>

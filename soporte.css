@@ -1,0 +1,340 @@
+body {
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: rgb(35, 38, 48);
+    
+}
+
+.menu{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: solid;
+    width: 90%;
+    justify-self: center;
+    h3{
+        padding-left: 20px;
+        position: relative;
+        top: 15px;
+    }
+    img{
+        display: flex;
+        width: 20%;
+        margin-top: -5px;
+        justify-self: center;
+    }
+}
+.menu a{
+    font-family: Calibri;
+        font-weight: bold;
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+}
+.vinculos{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 35px;
+    .galeria,.personalizacion,.cuenta{
+        font-family: Calibri;
+        font-weight: bold;
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu { 
+        grid-template-columns: 1fr;
+        justify-items: center;
+        width: 100%; 
+        padding-bottom: 10px; 
+    }
+    .menu h3 { 
+        padding-left: 0; 
+        top: 0; 
+        margin: 12px 0 0; 
+    }
+    .vinculos { 
+        display: flex; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+        align-items: center; gap: 20px; 
+        margin-top: 12px; 
+    }
+    .menu .vinculos a { 
+        font-size: 17px; 
+    }
+    .menu .vinculos img { width: 34px; margin: 0; 
+    }
+}
+
+.contenedor{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.contenido {
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.bienvenida {
+    background-color: rgb(203, 233, 207);
+    text-align: center;
+    padding: 30px 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.bienvenida h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.bienvenida p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+@media (max-width: 768px) {
+    .bienvenida h1 { 
+        font-size: 29px; 
+    }
+    .bienvenida p, .informacion p, .informacion li { 
+        font-size: 17px; 
+    }
+    .informacion { 
+        padding: 18px; 
+    }
+    th, td { 
+        padding: 10px 6px; font-size: 16px; 
+    }
+}
+
+
+.informacion {
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    border: 1px solid #d8e5d9;
+    border-radius: 12px;
+}
+
+.informacion h2,
+.contacto h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.informacion p,
+.informacion li,
+.contacto p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.informacion ol,
+.informacion ul {
+    font-family: Arial, Helvetica, sans-serif;
+    padding-left: 28px;
+}
+
+.informacion li {
+    margin-bottom: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: center;
+    border: 1px solid #b8cdbb;
+}
+
+th {
+    background-color: rgb(203, 222, 233);
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f2f7f2;
+}
+
+.tallas h3 {
+    font-size: 22px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+details {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #acd0ee;
+    border-radius: 8px;
+}
+
+summary {
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    margin-bottom: 0;
+}
+
+
+
+.contacto {
+    background-color: rgb(203, 233, 207);
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 15px;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+    padding: 10px 25px;
+    min-height: 42px;
+    border: 1px solid rgb(35, 38, 48);
+    border-radius: 25px;
+    background-color: white;
+    color: rgb(35, 38, 48);
+    font-family: Calibri, sans-serif;
+    font-size: 19px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: rgb(36, 35, 43);
+    color: rgb(205, 255, 207);
+}
+
+
+    .bienvenida h1 {
+        font-size: 29px;
+    }
+
+    .bienvenida p,
+    .informacion p,
+    .informacion li {
+        font-size: 17px;
+    }
+
+    .informacion {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 10px 6px;
+        font-size: 16px;
+    }
+
+.acerca-de {
+    background-color: rgb(203, 233, 207);
+    padding: 30px 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.acerca-de h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.introduccion {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.apartados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+  .apartados { grid-template-columns: 1fr; }
+  .contenido { width: 92%; }
+  .acerca-de, .contacto { padding: 22px 16px; }
+}
+
+.apartado {
+    background-color: #ffffff;
+    border: 1px solid #b8cdbb;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+.apartado h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    margin: 0 0 10px;
+    color: #2e7d32;
+}
+
+.apartado p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.mision {
+    background-color: #ffffff;
+    border: 1px solid #b8cdbb;
+    border-radius: 12px;
+    padding: 20px 25px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.mision h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: #2e7d32;
+}
+
+.mision p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstraXen | Personalización</title>
+    <link rel="stylesheet" href="personalizar.css">
+    <script src="descuentos.js"></script>
+    <script src="personalizar.js" ></script>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+           <a href="portada.html" class="galeria"> <h3>AstraXen</h3></a>
+           <div class="vinculos">
+                <a href="galeria.html" class="galeria">Galeria</a>
+                <a href="personalizar.html" class="personalizacion">Personalización</a>
+                <a href="usuario.php" class="cuenta"><img src="imagenes/images.png" alt="Usuario"></a>
+           </div>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <h1>Personalización</h1>
+        <div class="personalizar">
+            <header class="encabezado-seccion">
+                <h3 class="subtitulo">Una prenda personalizada solo para ti</h3>
+                <p class="mensaje">Producto seleccionado</p>
+            </header>
+            <form action="" id="personalizar" class="formulario">
+                <section>
+                    <aside>
+                        <p class="indicacion" id="indicacion">
+                            Playera | XS | Negro | $250 MXN
+                        </p>
+                        <img src="imagenes/overside-plaeyera.webp" alt="Prenda" class="prenda" id="imagenPrenda">
+                    </aside>
+                    <main class="datos">
+                        <div class="seccion-columna-1">
+                            <label for="talla" class="label-talla">Talla</label>
+                            <select name="talla" id="talla" class="talla">
+                                <option value="exch">Extra Chica</option>
+                                <option value="ch">Chica</option>
+                                <option value="med">Mediana</option>
+                                <option value="gd">Grande</option>
+                                <option value="exgd">Extra Grande</option>
+                            </select>
+
+                            <div class="barra-colores">
+                                <span class="titulo-color" id="colorRadio">Color:</span>
+                                <label>
+                                    <input type="radio" name="color" value="negro" checked>
+                                    <span class="color-opcion negro" title="Negro"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="blanco">
+                                    <span class="color-opcion blanco" title="Blanco"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="gris">
+                                    <span class="color-opcion gris" title="Gris"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="azul-claro">
+                                    <span class="color-opcion azul-claro" title="Azul claro"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="azul-marino">
+                                    <span class="color-opcion azul-marino" title="Azul marino"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="beige">
+                                    <span class="color-opcion beige" title="Beige"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="verde-claro">
+                                    <span class="color-opcion verde-claro" title="Verde claro"></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="color" value="rojo">
+                                    <span class="color-opcion rojo" title="Rojo"></span>
+                                </label>
+                            </div>
+
+                            <img src="imagenes/subir-flecha-arriba.png" alt="Subir" class="icono-subir-archivo">
+                            <button type="button" class="boton-subir-archivo">SUBIR ARCHIVO</button>
+                            <input type="file" id="archivo" hidden>
+                        </div>
+                        <div class="seccion-columna-2">
+                            <label for="posicion" class="label-posicion">Posición</label>
+                            <select name="posicion" id="posicion" class="posicion">
+                                <option value="x_y">Centro Frontal (Default)</option>
+                                <option value="-xy">Superior Frontal Derecha</option>
+                                <option value="xy">Superior Frontal Izquierda</option>
+                                <option value="x-y">Inferior Frontal Derecha</option>
+                                <option value="-x-y">Inferior Frontal Izquierda</option>
+                                <option value="6">Centro Posterior (Espalda)</option>
+                                <option value="7">Centro Posterior Inferior</option>
+                                <option value="8">Centro Posterior Superior</option>
+                            </select>
+
+                            <label for="tipo" class="label-tipo">Tipo</label>
+                            <select name="tipo" id="tipo" class="tipo">
+                                <option value="masc">Masculino</option>
+                                <option value="fem">Femenino</option>
+                            </select>
+
+                            <label for="material" class="label-material">Material</label>
+                            <select name="material" id="material" class="material">
+                                <option value="algodon">Algodón</option>
+                                <option value="poliester">Poliester</option>
+                                <option value="seda">Seda</option>
+                                <option value="elastano">Elastano</option>
+                                <option value="alg-pol">50% Algodón y 50% Poliester</option>
+                            </select>
+                        </div>
+                    </main>
+                </section>
+            </form>
+        </div>
+
+        <div class="cotizar">
+            <p class="frase-listo">¿Listo?</p>
+            <div class="seccion-columna-cotizacion">
+                <aside class="cotizacion">
+                    <img src="imagenes/logistica.png" alt="Logística" class="icono-logistica">
+                </aside>
+                <main class="datos-cotizacion">
+                    <form id="formulario-cotizar" class="formulario-cotizacion">
+                        <p class="subtitulo-cotizar">REALIZAR COTIZACIÓN</p>
+                        <input type="text" id="piezas" class="entrada-piezas" placeholder="Piezas" required>
+                        <input type="text" id="direccion" class="entrada-direccion" placeholder="Dirección" required>
+                        
+                        <div class="contenedor-botones-cotizacion">
+                            <button type="submit" class="boton-cotizar">Cotizar</button>
+                            <button type="button" id="botonAgregarCarrito" class="boton-cotizar boton-agregar-carrito">Agregar al Carrito</button>
+                        </div>
+                        <label class="label-precio-cotizacion" id="precioCotizacion">Total: $</label>
+                    </form>
+                </main>
+            </div>
+        </div>
+
+        <section class="conoce-talla">
+            <div class="texto-talla">
+                <h2>¿No sabes qué talla elegir?</h2>
+                <p>Conoce tu talla ideal con nuestra calculadora y encuentra el ajuste perfecto para ti.</p>
+            </div>
+
+            <a href="tallas.html" class="boton-conoce-talla">CONOCE TU TALLA</a>
+        </section>
+
+    </div>
+
+    <div class="mensaje-prendas">
+        <div class="contenido-prendas">
+            <p class="texto-prendas">TENEMOS MÁS PRENDAS PARA PERSONALIZAR</p>
+            <img src="imagenes/gancho-de-ropa.png" alt="Gancho" class="icono-gancho" width="15%" height="15%">
+        </div>
+    </div>
+
+    <div class="prendas">
+        <div class="prendas-columna-1">
+            <a href="#">
+                <img src="imagenes/overside-plaeyera.webp" alt="Oversize" name="producto" class="playera-oversize" data-nombre="Oversize" data-precio="185" data-imagen="imagenes/overside-plaeyera.webp">
+            </a>
+            <a href="#">
+                <img src="imagenes/gorra-negra.webp" alt="Gorra" name="producto" class="gorra-beisbol" data-nombre="Gorra" data-precio="120" data-imagen="imagenes/gorra-negra.png">
+            </a>
+        </div>
+        <div class="prendas-columna-2">
+            <a href="#">
+                <img src="imagenes/totebag.webp" alt="Tote Bag" name="producto" class="tote-bag" data-nombre="Tote Bag" data-precio="120" data-imagen="imagenes/toteBag.png">
+            </a>
+            <a href="#">
+                <img src="imagenes/pants-deportivo-baggy-gris.png" alt="Pants" name="producto" class="pants-deportivo-baggy" data-nombre="Pants" data-precio="250" data-imagen="imagenes/pants.png">
+            </a>
+        </div>
+        <div class="prendas-columna-3">
+            <a href="#">
+                <img src="imagenes/playera-magalarga-azulmarino.png" alt="Manga Larga" name="producto" class="playera-mangalarga" data-nombre="Manga Larga" data-precio="199" data-imagen="imagenes/mangaLarga.png">
+            </a>
+            <a href="#">
+                <img src="imagenes/gorra-beisbol-beigeAzul.png" alt="Gorra Diseño" name="producto" class="gorra-diseño" data-nombre="Gorra-Diseño" data-precio="299" data-imagen="imagenes/gorra-beisbol-beigeAzul.png">
+            </a>
+        </div>
+    </div>
+
+    <footer class="pie">
+        <div class="iconos">
+            <a href="https://instagram.com/astraxen_oficial?srtk=eG84NGFzYmxoNWIx">
+                <img src="imagenes/iconoInsta.png" alt="Instagram" class="iconoInsta">
+            </a>
+            <a href="https://x.com/Andre27ct">
+                <img src="imagenes/iconoX.webp" alt="X" class="iconoX">
+            </a>
+            <div class="Sa">
+                <h5>S.A de C.V</h5>
+                <h5>Correo: astr4xen@gmail.com</h5>
+            </div>
+        </div>
+        <div><h3>AstraXen</h3></div>
+        <div class="nombre">
+            <h2>Integrantes: </h2>
+            <ul>
+                <li>Blancas Hernández Dulce</li>
+                <li>Casanova Téllez André David</li>
+                <li>Ocotitla Romero Ian Jafet</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

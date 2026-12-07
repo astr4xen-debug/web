@@ -1,0 +1,566 @@
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: solid;
+    width: 90%;
+    justify-self: center;
+
+    h3 {
+        padding-left: 20px;
+        position: relative;
+        top: 15px;
+    }
+
+    img {
+        display: flex;
+        width: 20%;
+        margin-top: -5px;
+        justify-self: center;
+    }
+}
+
+.menu a {
+    font-family: Calibri;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.vinculos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 35px;
+    .cuenta {
+        grid-column: 3;
+        font-family: Calibri;
+        font-weight: bold;
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+    }
+}
+
+.contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.textousuario {
+    padding-top: 20px;
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 35px;
+    display: flex;
+    padding-left: 70px;
+}
+
+.textousuario img {
+    position: absolute;
+    top: 290px;
+    height: 100px;
+    width: 100px;
+}
+
+form {
+    position: relative;
+    width: 100%;
+    height: 430px;
+}
+
+.seccion {
+    justify-content: center;
+}
+
+.entrada1,
+.entrada2,
+.entrada3,
+.entrada4,
+.entrada5,
+.entrada6 {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    width: 405px;
+}
+
+.entrada1 {
+    left: 270px;
+    top: 76px;
+}
+
+.entrada2 {
+    left: 270px;
+    top: 140px;
+}
+
+.entrada3 {
+    left: 750px;
+    top: 76px;
+}
+
+.entrada4 {
+    left: 750px;
+    top: 140px;
+}
+
+.entrada5 {
+    left: 270px;
+    top: 204px;
+}
+
+.entrada6 {
+    left: 750px;
+    top: 204px;
+}
+
+.entrada1 input,
+.entrada2 input,
+.entrada3 input,
+.entrada4 input,
+.entrada5 input,
+.entrada6 input,
+.estado select {
+    box-sizing: border-box;
+    background-color: rgb(203, 233, 207);
+    width: 405px;
+    height: 35px;
+    font-size: 17px;
+    border-radius: 10px;
+}
+
+.entrada1 input::placeholder,
+.entrada2 input::placeholder {
+    font-family: Calibri;
+    font-size: 18px;
+    color: gray;
+}
+
+.estado {
+    position: absolute;
+    left: 270px;
+    top: 268px;
+    width: 405px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+.estado label {
+    display: none;
+}
+
+.estado select {
+    position: static;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 17px;
+    background-color: rgb(203, 233, 207);
+}
+
+.soportetexto label {
+    padding-top: 150px;
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 25px;
+    display: flex;
+    padding-left: 45px;
+    text-decoration: none;
+    color: black;
+}
+
+.lado {
+    position: absolute;
+    left: 900px;
+    top: 240px;
+}
+
+.textocontacto label {
+    padding-left: 770px;
+    justify-content: center;
+    font-family: Calibri;
+    font-size: 20px;
+    display: flex;
+    text-decoration: none;
+    color: black;
+}
+
+.textocuentaR {
+    justify-content: center;
+    font-size: 25px;
+    display: flex;
+    text-align: center;
+    font-family: Arial;
+}
+
+.confirmardatos {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    position: absolute;
+    top: 340px;
+    left: 270px;
+}
+
+.boton {
+    position: absolute;
+    top: 390px;
+    left: 600px;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.4s;
+    font-family: Calibri;
+    background-color: black;
+    color: white;
+    font-size: 20px;
+    height: 35px;
+    width: 170px;
+    border-radius: 20px;
+    display: flex;
+    margin-left: 20px;
+}
+
+.boton:hover {
+    background-color: rgb(224, 223, 230);
+    color: rgb(1, 10, 1);
+}
+
+.radio {
+    position: absolute;
+    left: 750px;
+    top: 268px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+.radioseleccion {
+    position: absolute;
+    left: 750px;
+    top: 298px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.radioseleccion input {
+    margin: 0 2px 0 0;
+}
+
+.radioseleccion label {
+    margin-right: 8px;
+}
+
+.rol {
+    position: absolute;
+    left: 750px;
+    top: 328px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+.radiousuario {
+    position: absolute;
+    left: 750px;
+    top: 353px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+.contenedorboton {
+    position: absolute;
+}
+
+dialog{
+    border-radius: 10px;
+    border: none;
+    h2{
+        font-family: sans-serif;
+    }
+    p{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+    }
+    .acceso{
+        display: flex;
+        justify-content: space-between;
+        input{
+            width: 230px;
+            border: 1px solid;
+            border-radius: 5px;
+            height: 30px;
+        }
+        
+    }
+    .confirmacion{
+        border-radius: 4px;
+        border: none;
+        width: 90px;
+        font-weight: 900px;
+        color: black;
+        background-color: rgb(171, 227, 147);
+    }
+    .cancelacion{
+        margin-top: 15px;
+        height: 30px;
+        width: 100px;
+        border-radius: 4px;
+        border: none;
+        font-weight: 900px;
+        color: black;
+        background-color: rgb(216, 216, 216);
+    }
+}
+dialog {
+    border-radius: 12px;
+    border: none;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 350px;
+
+    h2 {
+        font-family: sans-serif;
+        margin-top: 0;
+        color: #333;
+    }
+
+    p {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        color: #555;
+    }
+
+    .acceso {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+
+        input {
+            flex: 1;
+            padding: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+
+    .confirmacion {
+        border-radius: 5px;
+        border: none;
+        padding: 0 15px;
+        height: 35px;
+        font-weight: bold;
+        color: black;
+        background-color: rgb(171, 227, 147);
+        cursor: pointer;
+    }
+
+    .confirmacion:hover {
+        background-color: rgb(150, 210, 125);
+    }
+
+    .cerrar {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .cancelacion {
+        margin-top: 10px;
+        height: 32px;
+        width: 100px;
+        border-radius: 5px;
+        border: none;
+        font-weight: bold;
+        color: black;
+        background-color: rgb(216, 216, 216);
+        cursor: pointer;
+    }
+
+    .cancelacion:hover {
+        background-color: rgb(200, 200, 200);
+    }
+}
+
+.pie {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 80px;
+    flex-direction: column;
+    border-top: solid;
+    width: 90%;
+    justify-self: center;
+
+    h3 {
+        margin-left: 40px;
+        font-size: 50px;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    h2 {
+        margin-left: 40px;
+        font-family: Arial;
+    }
+
+    h5 {
+        margin-left: 40px;
+        font-family: Arial;
+        color: rgb(41, 40, 40);
+    }
+
+    li {
+        margin-left: 10px;
+        font-family: Arial;
+        color: rgb(41, 40, 40);
+    }
+}
+
+.iconos {
+    margin-top: 70px;
+    display: flex;
+    margin-left: 40px;
+
+    .iconoInsta {
+        height: 40px;
+    }
+
+    .iconoX {
+        margin-left: 20px;
+        height: 40px;
+    }
+}
+
+.iconos img:hover {
+    transform: scale(1.2);
+}
+
+.nombre {
+    padding-top: 40px;
+    margin-left: 100px;
+}
+
+.Sa {
+    margin-top: 50px;
+    right: 1055px;
+    position: absolute;
+    font-weight: bold;
+}
+
+input.error, select.error {
+    border: 3px solid rgb(255, 86, 86) !important;
+}
+
+input.noerror, select.noerror {
+    border: 3px solid rgb(96, 160, 37) !important;
+}
+
+small {
+    display: block;
+    min-height: 15px;
+    color: rgb(253, 70, 70);
+    font-family: Arial;
+    font-size: 12px;
+    margin-top: 4px;
+    width: 405px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+    .entrada1, .entrada2, .entrada3, .entrada4, .entrada5, .entrada6,
+    .estado, .radio, .radioseleccion, .rol, .radiousuario,
+    .confirmardatos, .contenedorboton, .boton, .Sa, .textousuario img {
+        position: static;
+    }
+
+    form {
+        height: auto;
+        width: 90%;
+        margin: 30px auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 28px;
+    }
+
+    .entrada1, .entrada2, .entrada3, .entrada4, .entrada5, .entrada6, .estado {
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .entrada1 input, .entrada2 input, .entrada3 input, .entrada4 input,
+    .entrada5 input, .entrada6 input, .estado select {
+        width: 100%;
+    }
+
+    small {
+        width: 100%;
+    }
+
+    .radioseleccion, .radiousuario {
+        margin: 6px 0 14px;
+    }
+
+    .confirmardatos, .contenedorboton {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+    }
+
+    .boton {
+        margin: 20px auto 0;
+    }
+
+    .textousuario {
+        padding-left: 5%;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .textousuario img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .pie {
+        grid-template-columns: 1fr;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .pie h3, .pie h2, .pie h5 {
+        margin-left: 0;
+    }
+
+    .iconos {
+        justify-content: center;
+        margin: 30px 0 0;
+    }
+
+    .Sa {
+        margin-top: 20px;
+    }
+
+    .nombre {
+        margin-left: 0;
+        padding-top: 10px;
+    }
+
+    .nombre ul {
+        list-style: none;
+    }
+}
+
+@media (max-width: 700px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .textousuario {
+        font-size: 26px;
+    }
+
+    dialog {
+        width: 92vw;
+    }
+}

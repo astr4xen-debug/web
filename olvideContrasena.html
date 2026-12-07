@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstraXen</title>
+    <link rel="stylesheet" href="olvideContrasena.css" >
+    <script src="olvideContrasena.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+           <a href="index.html" class="galeria"> <h3>AstraXen</h3></a>
+            <div class="vinculos">
+                <a href="cuenta.html" class="cuenta"><img src="imagenes/images.png" alt=""></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="textousuario">
+        <label for="">Recuperación de cuenta</label>
+    </div>
+
+    <section class="seccion">
+        <form id="formRecuperar">
+            <div class="entrada1">
+                
+                <input type="email" id="correo" name="correo" placeholder="Correo:">
+                <small id="errorCorreo" class="errorUsuario"></small>
+            </div>
+
+            <div class="entrada2">
+                <input type="text" id="codigo" name="codigo" placeholder="Código de verificación:" maxlength="6">
+                <small id="errorCodigo" class="errorUsuario"></small>
+            </div>
+            <div class="recuperacion">
+                <p class="textorecuperacion">Ingrese sus datos</p>
+            </div>
+            <div class="logo">
+                <img src="imagenes/roto.png" alt="">
+            </div>
+
+            <button type="button" id="btnEnviar" class="boton">
+                Enviar código
+            </button>
+            <button type="button" id="btnVerificar" class="botonregistrar">
+                Verificar código
+            </button>
+
+            <div class="volver">
+                <a href="cuenta.html">Volver a iniciar sesión</a>
+            </div>
+        </form>
+    </section>
+
+    <footer class="pie">
+        <div class="iconos">
+            <a href="https://instagram.com/astraxen_oficial?srtk=eG84NGFzYmxoNWIx">
+                <img src="imagenes/iconoInsta.png" alt="" class="iconoInsta">
+            </a>
+            <a href="https://x.com/Andre27ct">
+                <img src="imagenes/iconoX.webp" alt="" class="iconoX">
+            </a>
+            <div class="Sa">
+                <h5>S.A de C.V</h5>
+                <h5>Correo: astr4xen@gmail.com</h5>
+            </div>
+        </div>
+        <div><h3> AstraXen</h3></div>
+        <div class="nombre">
+            <h2>Integrantes: </h2>
+            <ul>
+                <li>Blancas Hernández Dulce</li>
+                <li>Casanova Téllez André David</li>
+                <li>Ocotitla Romero Ian Jafet</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

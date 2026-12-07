@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin_ventas.css">
+    <title>AstraXen | Ventas</title>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+            <a href="admin.html" class="admin"><h3>Administración</h3></a>
+            <div class="vinculos">
+                <a href="admin_usuarios.html" class="usuarios">Usuarios</a>
+                <a href="admin_gestionproductos.html" class="productos">Productos</a>
+                <a href="admin_ventas.html" class="ventas">Ventas</a>
+            </div>
+        </nav>
+    </header>
+
+    <aside class="navegacion">
+        <div class="botones">
+            <div><button class="boton-pestana activo" data-seccion="seccion-consultar">Consultar</button></div>
+            <div><button class="boton-pestana" data-seccion="seccion-actualizar">Actualizar</button></div>
+            <div><button class="boton-pestana" data-seccion="seccion-envios">Envíos</button></div>
+            <div><button class="boton-pestana" data-seccion="seccion-tarifas">Tarifas de envío</button></div>
+        </div>
+    </aside>
+
+    <main>
+        <!-- ===== CONSULTAR ===== -->
+        <section id="seccion-consultar" class="contenido-pestana activo">
+            <div class="titulo"><h1>Consultar ventas</h1><p>Busca, filtra por estado y por período, y ordena las ventas registradas.</p></div>
+            <div class="barra-filtros">
+                <div class="campo"><label for="filtroBuscar">Buscar</label>
+                    <input type="text" id="filtroBuscar" placeholder="ID, cliente, correo o folio"></div>
+                <div class="campo"><label for="filtroEstado">Estado</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_proceso">En proceso</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select></div>
+                <div class="campo"><label for="filtroPeriodo">Período</label>
+                    <select id="filtroPeriodo">
+                        <option value="">Todo el tiempo</option>
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta semana</option>
+                        <option value="mes">Este mes</option>
+                        <option value="mes_pasado">Mes pasado</option>
+                        <option value="anio">Este año</option>
+                        <option value="rango">Rango de fechas...</option>
+                    </select></div>
+                <div class="campo"><label for="filtroOrden">Ordenar por</label>
+                    <select id="filtroOrden">
+                        <option value="id_desc">ID: mayor a menor</option>
+                        <option value="id_asc">ID: menor a mayor</option>
+                        <option value="total_desc">Total: mayor a menor</option>
+                    </select></div>
+                <button type="button" id="btnBuscar">Buscar</button>
+            </div>
+            <div class="rango-fechas" id="rangoFechas" hidden>
+                <div class="campo"><label for="filtroDesde">Desde</label><input type="date" id="filtroDesde"></div>
+                <div class="campo"><label for="filtroHasta">Hasta</label><input type="date" id="filtroHasta"></div>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Folio</th><th>Cliente</th><th>Fecha</th>
+                            <th>Piezas</th><th>Total</th><th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoVentas"></tbody>
+                </table>
+            </div>
+            <p id="mensajeConsultar" class="mensaje"></p>
+        </section>
+
+        <!-- ===== ACTUALIZAR ===== -->
+        <section id="seccion-actualizar" class="contenido-pestana">
+            <div class="titulo"><h1>Actualizar venta</h1><p>Introduce el ID de la venta y elige su nuevo estado.</p></div>
+            <div class="barra-id">
+                <div class="campo"><label for="idActualizar">ID de la venta</label>
+                    <input type="number" id="idActualizar" placeholder="Introduce el ID:" min="1"></div>
+                <button type="button" id="btnBuscarActualizar">Buscar venta</button>
+            </div>
+            <form id="formActualizar" class="ficha" hidden>
+                <input type="hidden" name="id">
+                <div class="campo"><label>Folio</label><input type="text" id="aFolio" readonly></div>
+                <div class="campo"><label>Cliente</label><input type="text" id="aCliente" readonly></div>
+                <div class="campo"><label>Fecha</label><input type="text" id="aFecha" readonly></div>
+                <div class="campo"><label>Total</label><input type="text" id="aTotal" readonly></div>
+                <div class="campo"><label for="aEstado">Estado de la venta</label>
+                    <select id="aEstado" name="estado">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_proceso">En proceso</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select></div>
+                <div class="acciones"><button type="submit">Guardar cambios</button></div>
+            </form>
+            <p id="mensajeActualizar" class="mensaje"></p>
+        </section>
+
+        <!-- ===== ENVÍOS ===== -->
+        <section id="seccion-envios" class="contenido-pestana">
+            <div class="titulo"><h1>Envíos</h1><p>Registra la paquetería y la guía de cada venta y da seguimiento a lo que falta por enviar.</p></div>
+
+            <form id="formEnvio" class="ficha" hidden>
+                <input type="hidden" name="id">
+                <div class="campo"><label>Folio</label><input type="text" id="eFolio" readonly></div>
+                <div class="campo"><label>Cliente</label><input type="text" id="eCliente" readonly></div>
+                <div class="campo ancho"><label>Dirección de envío</label><input type="text" id="eDireccion" readonly></div>
+                <div class="campo"><label for="ePaqueteria">Paquetería</label>
+                    <input type="text" id="ePaqueteria" name="paqueteria" list="listaPaqueterias" maxlength="50" placeholder="Ej. DHL" required>
+                    <datalist id="listaPaqueterias">
+                        <option value="DHL"><option value="Estafeta"><option value="FedEx">
+                        <option value="Paquetexpress"><option value="Correos de México"><option value="Redpack">
+                    </datalist></div>
+                <div class="campo"><label for="eGuia">Número de guía</label>
+                    <input type="text" id="eGuia" name="guia" maxlength="60" placeholder="Número de rastreo" required></div>
+                <div class="campo check ancho">
+                    <label><input type="checkbox" name="marcar" value="1" id="eMarcar"> Marcar la venta como enviada al guardar</label></div>
+                <div class="acciones">
+                    <button type="button" id="btnCancelarEnvio" class="secundario">Cancelar</button>
+                    <button type="submit">Guardar envío</button>
+                </div>
+            </form>
+
+            <div class="barra-envios">
+                <div class="campo"><label for="envBuscar">Buscar</label>
+                    <input type="text" id="envBuscar" placeholder="ID, folio, cliente o guía"></div>
+                <div class="campo"><label for="envGrupo">Mostrar</label>
+                    <select id="envGrupo">
+                        <option value="por_enviar">Por enviar</option>
+                        <option value="enviado">Enviados</option>
+                        <option value="entregado">Entregados</option>
+                        <option value="todos">Todos</option>
+                    </select></div>
+                <button type="button" id="btnBuscarEnvios">Buscar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Folio</th><th>Cliente</th><th>Dirección</th><th>Paquetería</th>
+                            <th>Guía</th><th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoEnvios"></tbody>
+                </table>
+            </div>
+            <p id="mensajeEnvios" class="mensaje"></p>
+        </section>
+
+        <!-- ===== TARIFAS DE ENVÍO ===== -->
+        <section id="seccion-tarifas" class="contenido-pestana">
+            <div class="titulo"><h1>Tarifas de envío</h1><p>Cambia el costo de cada zona. Se aplica de inmediato en el carrito de los clientes.</p></div>
+            <div class="tabla-contenedor" style="margin-top: 20px;">
+                <table class="tabla">
+                    <thead><tr><th>Zona</th><th>Costo (MXN)</th><th>Acciones</th></tr></thead>
+                    <tbody id="cuerpoTarifas"></tbody>
+                </table>
+            </div>
+            <p id="mensajeTarifas" class="mensaje"></p>
+        </section>
+    </main>
+
+    <!-- ===== DETALLE DE VENTA ===== -->
+    <dialog id="modalDetalle" class="modal-detalle">
+        <div class="detalle-cabecera">
+            <div class="detalle-titulo-bloque">
+                <h2 id="detalleTitulo">Detalle de la venta</h2>
+                <span id="detalleEstado"></span>
+            </div>
+            <button type="button" class="detalle-cerrar" id="detalleCerrar" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="detalle-cuerpo" id="detalleCuerpo"></div>
+    </dialog>
+
+    <script src="admin_ventas.js"></script>
+</body>
+</html>

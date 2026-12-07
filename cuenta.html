@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstraXen</title>
+    <link rel="stylesheet" href="cuenta.css" >
+    <script src="cuenta.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+            <a href="index.html" class="marca">AstraXen</a>
+            <div class="vinculos">
+                <a href="soporte_index.html">Nosotros</a>
+                <a href="cuenta.html" class="cuenta" aria-label="Mi cuenta">
+                    <img src="imagenes/images.png" alt="">
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="textousuario">
+        <label for="">Iniciar sesión</label>
+    </div>
+
+    <section class="seccion">
+        <form method="post" action="login.php" id="formLogin">
+            <div class="entrada1">
+                <input type="text" id="usuario" name="usuario" placeholder="Usuario:">
+                <small id="errorUsuario" class="errorUsuario"></small>
+            </div>
+            <div class="entrada2">
+                <input type="password" id="contraseña" name="contrasena" placeholder="Contraseña:">
+            </div>
+            <div class="usuario">
+                <img src="imagenes/images.png" alt="">
+            </div>
+            <div class="logo">
+                <img src="imagenes/titulo_ASTRAXEN.png" alt="">
+            </div>
+            <button type="submit" class="boton">Iniciar sesión</button>
+        </form>
+    </section>
+    <div class="boton_registro">
+        <a href="registrarcuenta.html"><button type="button" class="botonregistrar">Registro</button></a>
+    </div>
+
+    
+    <div class="soporte">
+        <div class="soportetexto">
+            <label for="">¿Necesitas Soporte?</label>
+            <div class="textocontacto">
+                <a href="soporte_index.html">Soporte</a> 
+                <a href="olvideContrasena.html">Olvide mi contraseña</a>
+            </div>
+        </div>
+    
+    </div>
+    <footer class="pie">
+        <div class="iconos">
+            <a href="https://instagram.com/astraxen_oficial?srtk=eG84NGFzYmxoNWIx">
+                <img src="imagenes/iconoInsta.png" alt="" class="iconoInsta">
+            </a>
+            <a href="https://x.com/Andre27ct">
+                <img src="imagenes/iconoX.webp" alt="" class="iconoX">
+            </a>
+        <div class="Sa">
+            
+            <h5>S.A de C.V</h5>
+            <h5 >Correo: astr4xen@gmail.com</h5>
+        </div>
+        </div>
+        <div><h3> AstraXen</h3></div>
+        <div class="nombre">
+            <h2>Integrantes: </h2>
+            <ul>
+                <li>Blancas Hernández Dulce</li>
+                <li>Casanova Téllez André David</li>
+                <li>Ocotitla Romero Ian Jafet</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

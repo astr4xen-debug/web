@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstraXen</title>
+    <link rel="stylesheet" href="registrarcuenta.css">
+    <script src="registrarcuenta.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="menu">
+            <a href="index.html" class="galeria">
+                <h3>AstraXen</h3>
+            </a>
+            <div class="vinculos">
+                <a href="cuenta.html" class="cuenta">
+                    <img src="imagenes/images.png" alt="">
+                </a>
+            </div>
+        </nav>
+    </header>
+    <div class="textousuario">
+        <label>Registrar Usuario</label>
+        <img src="imagenes/images.png" alt="">
+    </div>
+    <form id="formRegistro"  method="post" action="registrar.php">
+        <section class="seccion">
+            <div class="entrada1">
+                <input type="text" id="nombre" name="nombre" placeholder="Nombre:">
+                <small id="errorNombre"></small>
+            </div>
+
+            <div class="entrada2">
+                <input type="text" id="usuario" name="usuario" placeholder="Usuario:">
+                <small id="errorUsuario"></small>
+            </div>
+
+            <div class="entrada5">
+                <input type="password" id="contraseña" name="contrasena" placeholder="Contraseña:">
+                <small id="erorrContra"></small>
+            </div>
+
+            <div class="estado">
+                <label for="Estado">Estado:</label>
+
+                <select name="estado" id="Estado">
+                    <option value="">Selecciona tu estado</option>
+                    <option value="Aguascalientes">Aguascalientes</option>
+                    <option value="Baja California">Baja California</option>
+                    <option value="Baja California Sur">Baja California Sur</option>
+                    <option value="Campeche">Campeche</option>
+                    <option value="Chiapas">Chiapas</option>
+                    <option value="Chihuahua">Chihuahua</option>
+                    <option value="Ciudad de México">Ciudad de México</option>
+                    <option value="Coahuila">Coahuila</option>
+                    <option value="Colima">Colima</option>
+                    <option value="Durango">Durango</option>
+                    <option value="Estado de México">Estado de México</option>
+                    <option value="Guanajuato">Guanajuato</option>
+                    <option value="Guerrero">Guerrero</option>
+                    <option value="Hidalgo">Hidalgo</option>
+                    <option value="Jalisco">Jalisco</option>
+                    <option value="Michoacán">Michoacán</option>
+                    <option value="Morelos">Morelos</option>
+                    <option value="Nayarit">Nayarit</option>
+                    <option value="Nuevo León">Nuevo León</option>
+                    <option value="Oaxaca">Oaxaca</option>
+                    <option value="Puebla">Puebla</option>
+                    <option value="Querétaro">Querétaro</option>
+                    <option value="Quintana Roo">Quintana Roo</option>
+                    <option value="San Luis Potosí">San Luis Potosí</option>
+                    <option value="Sinaloa">Sinaloa</option>
+                    <option value="Sonora">Sonora</option>
+                    <option value="Tabasco">Tabasco</option>
+                    <option value="Tamaulipas">Tamaulipas</option>
+                    <option value="Tlaxcala">Tlaxcala</option>
+                    <option value="Veracruz">Veracruz</option>
+                    <option value="Yucatán">Yucatán</option>
+                    <option value="Zacatecas">Zacatecas</option>
+                </select>
+
+                <small id="errorEstado"></small>
+            </div>
+
+        </section>
+
+        <aside>
+
+            <div class="entrada3">
+                <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos:">
+                <small id="errorApellidos"></small>
+            </div>
+
+            <div class="entrada4">
+                <input type="text" id="correo" name="correo" placeholder="Correo:">
+                <small id="errorCorreo"></small>
+            </div>
+
+            <div class="entrada6">
+                <input type="text" name="telefono" id="telefono" placeholder="Teléfono:">
+                <small id="errorTelefono"></small>
+            </div>
+
+            <div class="radio">
+                <label>Sexo:</label>
+                <small id="errorSexo"></small>
+            </div>
+
+            <div class="radioseleccion">
+                <input type="radio" id="femenino" name="sexo" value="Femenino" checked>
+                <label for="femenino">Femenino</label>
+
+                <input type="radio" id="masculino" name="sexo" value="Masculino">
+                <label for="masculino">Masculino</label>
+            </div>
+
+            <div class="rol">
+                <label>Rol:</label>
+                <small id="errorRol"></small>
+            </div>
+
+            <div class="radiousuario">
+                <input type="radio" id="rolUsuario" name="rol" value="usuario" checked>
+                <label for="rolUsuario">Usuario</label>
+
+                <input type="radio" id="rolAdmin" name="rol" value="administrador">
+                <label for="rolAdmin">Administrador</label>
+            </div>
+        </aside>
+        <div class="confirmardatos">
+            <input type="checkbox" id="confirmarDatos" name="confirmarDatos">
+            <label for="confirmarDatos">Confirmar Datos</label>
+        </div>
+
+        <div class="contenedorboton">
+            <button type="submit" class="boton">
+                Crear cuenta
+            </button>
+        </div>
+
+        <dialog id="llaveAcceso">
+        <h2>Verificación de Acceso</h2>
+        <p>Ingresa la llave de acceso para administración:</p>
+        <div class="acceso">
+            <input type="password" placeholder="Llave de Acceso:">
+            <button type="button" class="confirmacion">Confirmar</button>
+        </div>
+        <div class="cerrar">
+            <button type="button" class="cancelacion">Cancelar</button>
+        </div>
+        </dialog>
+        
+    </form>
+
+    <footer class="pie">
+        <div class="iconos">
+            <a href="https://instagram.com/astraxen_oficial?srtk=eG84NGFzYmxoNWIx">
+                <img src="imagenes/iconoInsta.png" alt="" class="iconoInsta">
+            </a>
+
+            <a href="https://x.com/Andre27ct">
+                <img src="imagenes/iconoX.webp" alt="" class="iconoX">
+            </a>
+
+            <div class="Sa">
+                <h5>S.A de C.V</h5>
+                <h5>Correo: astr4xen@gmail.com</h5>
+            </div>
+        </div>
+        <div>
+            <h3>AstraXen</h3>
+        </div>
+        <div class="nombre">
+            <h2>Integrantes:</h2>
+            <ul>
+                <li>Blancas Hernández Dulce</li>
+                <li>Casanova Téllez André David</li>
+                <li>Ocotitla Romero Ian Jafet</li>
+            </ul>
+        </div>
+
+    </footer>
+
+</body>
+</html>
